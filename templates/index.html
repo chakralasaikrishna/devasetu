@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>DevaSetu | Connecting Devotion with Technology</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #fff3df;
+    color: #45150f;
+}
+
+/* NAVBAR */
+
+header {
+    background: linear-gradient(90deg, #4b0906, #76150d, #4b0906);
+    min-height: 85px;
+    padding: 12px 4%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid #d99b35;
+    flex-wrap: wrap;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #ffcc60;
+}
+
+.logo-icon {
+    font-size: 42px;
+}
+
+.logo h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+}
+
+.logo small {
+    display: block;
+    font-size: 11px;
+    color: white;
+    font-style: italic;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+nav a:hover {
+    color: #ffca56;
+}
+
+.nav-button {
+    border: 2px solid #e9ad3d;
+    padding: 10px 22px;
+    border-radius: 30px;
+}
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 480px;
+    display: flex;
+    align-items: center;
+    padding: 65px 9%;
+
+    background:
+    linear-gradient(90deg,
+    rgba(35, 12, 7, .92),
+    rgba(35, 12, 7, .55),
+    rgba(35, 12, 7, .10)),
+    url('https://live.staticflickr.com/1194/639230182_507fbfcc15_o.jpg');
+
+    background-size: cover;
+    background-position: center;
+
+    color: white;
+}
+
+.hero-content {
+    max-width: 620px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 53px;
+    line-height: 1.2;
+    margin-bottom: 22px;
+}
+
+.hero h1 span {
+    color: #ffcb35;
+}
+
+.hero p {
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 27px;
+}
+
+.button {
+    display: inline-block;
+    text-decoration: none;
+    padding: 13px 27px;
+    border-radius: 30px;
+    font-weight: 700;
+    margin-right: 10px;
+}
+
+.button-gold {
+    background: #ffc34d;
+    color: #4b160b;
+}
+
+.button-outline {
+    color: white;
+    border: 2px solid #ffc34d;
+}
+
+/* ABOUT */
+
+.about {
+    background: linear-gradient(110deg, #fff0d9, #ffdfb7, #fff4e5);
+    padding: 48px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 45px;
+}
+
+.about-icon {
+    font-size: 100px;
+    min-width: 130px;
+    text-align: center;
+}
+
+.about-content {
+    max-width: 650px;
+    border-left: 3px solid #a33b1d;
+    padding-left: 35px;
+}
+
+.about h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    color: #811b10;
+    margin-bottom: 10px;
+}
+
+.about p {
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* SERVICES */
+
+.services {
+    padding: 35px 4% 30px;
+    background: #fff3e2;
+    text-align: center;
+}
+
+.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 31px;
+    color: #811b10;
+    margin-bottom: 28px;
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.service-card {
+    background: linear-gradient(120deg, #fffaf1, #ffe9ce);
+    border: 1px solid #efc69d;
+    border-radius: 15px;
+    padding: 20px 15px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    text-align: left;
+    box-shadow: 0 5px 12px rgba(100, 45, 10, .12);
+    transition: .3s;
+}
+
+.service-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 9px 20px rgba(100, 45, 10, .2);
+}
+
+.service-icon {
+    min-width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ffbd35, #f07813);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 33px;
+}
+
+.service-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    color: #79180e;
+    margin-bottom: 7px;
+}
+
+.service-card p {
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* TECHNOLOGY */
+
+.technology {
+    padding: 25px 5% 40px;
+    text-align: center;
+    background: #fff3e2;
+}
+
+.tech-grid {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.tech-item {
+    background: linear-gradient(120deg, #fffaf0, #ffe1b9);
+    border: 1px solid #edc28c;
+    border-radius: 30px;
+    padding: 12px 27px;
+    box-shadow: 0 4px 10px rgba(90, 40, 10, .1);
+    font-weight: 600;
+    font-size: 14px;
+}
+
+/* FOOTER */
+
+footer {
+    background: linear-gradient(90deg, #4b0906, #74150c, #4b0906);
+    color: white;
+    text-align: center;
+    padding: 23px;
+    border-top: 3px solid #d99b35;
+}
+
+footer h2 {
+    color: #ffca58;
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 5px;
+}
+
+footer p {
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+/* MOBILE */
+
+@media(max-width: 900px) {
+    .service-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    header {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    nav {
+        justify-content: center;
+    }
+}
+
+@media(max-width: 600px) {
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .hero {
+        min-height: 430px;
+        padding: 50px 7%;
+    }
+
+    .service-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .about-content {
+        padding-left: 18px;
+    }
+
+    nav {
+        gap: 13px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        <div class="logo-icon">🛕</div>
+        <div>
+            <h2>DevaSetu</h2>
+            <small>Connecting Devotion with Technology</small>
+        </div>
+    </div>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#technology">Technology</a>
+        <a href="/login" class="nav-button">Login</a>
+        <a href="/register" class="nav-button">Register</a>
+    </nav>
+
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <h1>
+            Connecting Devotion<br>
+            with <span>Technology</span>
+        </h1>
+
+        <p>
+            Welcome to <b>DevaSetu</b> — an AI and Blockchain enabled
+            Smart Temple Management System designed to make
+            temple services simpler, smarter and more transparent.
+        </p>
+
+        <a href="/register" class="button button-gold">
+            Get Started →
+        </a>
+
+        <a href="/login" class="button button-outline">
+            Login
+        </a>
+
+    </div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+
+    <div class="about-icon">🙏</div>
+
+    <div class="about-content">
+
+        <h2>About DevaSetu</h2>
+
+        <p>
+            DevaSetu bridges traditional temple services with modern
+            technology. Our platform helps devotees book poojas,
+            record donations and access temple services while helping
+            temple administrators manage operations more efficiently.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- SERVICES -->
+
+<section class="services" id="services">
+
+    <h2 class="section-title">Our Smart Services</h2>
+
+    <div class="service-grid">
+
+        <div class="service-card">
+            <div class="service-icon">🙏</div>
+            <div>
+                <h3>Pooja Booking</h3>
+                <p>Book your preferred poojas online with a simple process.</p>
+            </div>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">🪔</div>
+            <div>
+                <h3>Donation Management</h3>
+                <p>Record and manage donation details with transparency.</p>
+            </div>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">🤖</div>
+            <div>
+                <h3>AI Crowd Prediction</h3>
+                <p>Predict expected devotee crowds during festivals and events.</p>
+            </div>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">🔗</div>
+            <div>
+                <h3>Blockchain Transparency</h3>
+                <p>Maintain tamper-resistant donation records.</p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- TECHNOLOGY -->
+
+<section class="technology" id="technology">
+
+    <h2 class="section-title">Technology Behind DevaSetu</h2>
+
+    <div class="tech-grid">
+
+        <div class="tech-item">🐍 Python</div>
+        <div class="tech-item">⚙️ Flask</div>
+        <div class="tech-item">🐬 MySQL</div>
+        <div class="tech-item">🧠 Machine Learning</div>
+        <div class="tech-item">💠 Solidity</div>
+        <div class="tech-item">🔗 Blockchain</div>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h2>🛕 DevaSetu</h2>
+
+    <p>© 2026 DevaSetu | Smart Temple Management System</p>
+
+    <p><i>Connecting Tradition with Technology 🙏</i></p>
+
+    <p>
+        Temple services • Devotion • Transparency
+    </p>
+
+</footer>
+{% include 'chatbot_button.html' %}
+
+</body>
+</html>

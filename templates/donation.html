@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevaSetu - Donation</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            background: #fff5e8;
+        }
+
+        .donation-box {
+            max-width: 500px;
+            margin: 40px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.12);
+            border-top: 6px solid #8b1e1e;
+        }
+
+        h1 {
+            text-align: center;
+            color: #8b1e1e;
+        }
+
+        p {
+            text-align: center;
+            color: #777;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+            color: #542020;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 7px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 14px;
+            background: #8b1e1e;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #641414;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #8b1e1e;
+            text-decoration: none;
+        }
+
+        .note {
+            font-size: 12px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="donation-box">
+
+    <h1>🛕 DevaSetu</h1>
+    <h2 style="text-align:center;">Temple Donation</h2>
+
+    <p>Support temple activities and development.</p>
+
+    <form action="/payment" method="POST">
+
+        <label>Devotee Name</label>
+        <input
+            type="text"
+            name="devotee_name"
+            placeholder="Enter your name"
+            required
+        >
+
+        <label>Email Address</label>
+        <input
+            type="email"
+            name="email"
+            placeholder="Enter your email"
+            required
+        >
+
+        <label>Donation Amount (₹)</label>
+        <input
+            type="number"
+            name="amount"
+            placeholder="Enter donation amount"
+            min="1"
+            max="1000000"
+            step="0.01"
+            required
+        >
+
+        <label>Donation Purpose</label>
+        <select name="purpose" required>
+            <option value="">Select Purpose</option>
+            <option value="Temple Development">Temple Development</option>
+            <option value="Annadanam">Annadanam</option>
+            <option value="Pooja Services">Pooja Services</option>
+            <option value="Festival Celebrations">Festival Celebrations</option>
+            <option value="General Donation">General Donation</option>
+        </select>
+
+        <button type="submit">Proceed to Payment</button>
+
+    </form>
+
+    <a href="/dashboard" class="back">← Back to Dashboard</a>
+
+    <p class="note">
+        Educational demo only. No real money will be transferred.
+    </p>
+
+</div>
+{% include 'chatbot_button.html' %}
+
+</body>
+</html>

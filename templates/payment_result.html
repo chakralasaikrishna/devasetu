@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevaSetu - Payment Result</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #fff8ed;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background: white;
+            width: 90%;
+            max-width: 480px;
+            padding: 35px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.12);
+            border-top: 6px solid #8b1e1e;
+        }
+
+        h1 {
+            color: #8b1e1e;
+        }
+
+        .success {
+            color: green;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .failed {
+            color: red;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .details {
+            text-align: left;
+            background: #fff8ed;
+            padding: 18px;
+            border-radius: 10px;
+            line-height: 2;
+            margin-top: 20px;
+        }
+
+        .button {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 25px;
+            background: #8b1e1e;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+        }
+
+        .note {
+            color: #777;
+            font-size: 13px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🛕 DevaSetu</h1>
+
+    {% if payment_status == 'Success' %}
+        <p class="success">✓ Payment Successful!</p>
+        <p>Thank you for your donation.</p>
+    {% else %}
+        <p class="failed">✕ Payment Failed!</p>
+        <p>Your demo payment was not successful.</p>
+    {% endif %}
+
+    <div class="details">
+        <strong>Transaction ID:</strong> {{ transaction_id }}<br>
+        <strong>Devotee Name:</strong> {{ devotee_name }}<br>
+        <strong>Amount:</strong> ₹{{ amount }}<br>
+        <strong>Purpose:</strong> {{ purpose }}<br>
+        <strong>Payment Method:</strong> {{ payment_method }}<br>
+        <strong>Status:</strong> {{ payment_status }}
+    </div>
+
+    <a href="/dashboard" class="button">Back to Dashboard</a>
+
+    <p class="note">
+        Educational Demo Only. No real money was transferred.
+    </p>
+
+</div>
+{% include 'chatbot_button.html' %}
+</body>
+</html>

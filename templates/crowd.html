@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DevaSetu - AI Crowd Prediction</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 450px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #8b4513;
+        }
+
+        input, select, button {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #8b4513;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .result {
+            text-align: center;
+            color: green;
+            font-size: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <h2>AI Crowd Prediction</h2>
+
+        <form action="/crowd" method="POST">
+
+            <label>Day of Week</label>
+            <select name="day_of_week" required>
+                <option value="1">Monday</option>
+                <option value="2">Tuesday</option>
+                <option value="3">Wednesday</option>
+                <option value="4">Thursday</option>
+                <option value="5">Friday</option>
+                <option value="6">Saturday</option>
+                <option value="7">Sunday</option>
+            </select>
+
+            <label>Is it a Festival?</label>
+            <select name="is_festival">
+                <option value="0">No</option>
+                <option value="1">Yes</option>
+            </select>
+
+            <label>Is it a Holiday?</label>
+            <select name="is_holiday">
+                <option value="0">No</option>
+                <option value="1">Yes</option>
+            </select>
+
+            <label>Month</label>
+            <input type="number" name="month"
+                   min="1" max="12" required>
+
+            <button type="submit">Predict Crowd</button>
+
+        </form>
+
+        {% if prediction %}
+            <p class="result">
+                Predicted Crowd: {{ prediction }}
+            </p>
+        {% endif %}
+
+        <a href="/dashboard">Back to Dashboard</a>
+
+    </div>
+    {% include 'chatbot_button.html' %}
+
+</body>
+</html>

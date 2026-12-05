@@ -1,0 +1,215 @@
+\<!DOCTYPE html>
+
+\<html lang="en">
+\<head>
+\<meta charset="UTF-8">
+\<meta name="viewport" content="width=device-width, initial-scale=1.0">
+\<title>Create Account | DevaSetu\</title>
+
+\<link href="[https://fonts.googleapis.com/css2?family=Poppins\:wght@400;500;600;700&display=swap](https://fonts.googleapis.com/css2?family=Poppins\:wght@400;500;600;700\&display=swap)" rel="stylesheet">
+
+\<style>
+\* {
+&#x20;   margin: 0;
+&#x20;   padding: 0;
+&#x20;   box-sizing: border-box;
+}
+
+body {
+&#x20;   font-family: 'Poppins', sans-serif;
+&#x20;   min-height: 100vh;
+&#x20;   background: linear-gradient(135deg, #4b0906, #8d2915, #e5a33b);
+&#x20;   display: flex;
+&#x20;   justify-content: center;
+&#x20;   align-items: center;
+&#x20;   padding: 25px;
+}
+
+.register-container {
+&#x20;   width: 100%;
+&#x20;   max-width: 440px;
+&#x20;   background: #fffaf1;
+&#x20;   padding: 38px;
+&#x20;   border-radius: 20px;
+&#x20;   box-shadow: 0 15px 40px rgba(0,0,0,.3);
+&#x20;   text-align: center;
+}
+
+.logo {
+&#x20;   font-size: 48px;
+&#x20;   margin-bottom: 5px;
+}
+
+h1 {
+&#x20;   color: #78190e;
+&#x20;   font-size: 29px;
+}
+
+.subtitle {
+&#x20;   color: #80675a;
+&#x20;   font-size: 13px;
+&#x20;   margin: 8px 0 25px;
+}
+
+.input-group {
+&#x20;   text-align: left;
+&#x20;   margin-bottom: 17px;
+}
+
+label {
+&#x20;   display: block;
+&#x20;   font-size: 13px;
+&#x20;   font-weight: 600;
+&#x20;   color: #54251b;
+&#x20;   margin-bottom: 7px;
+}
+
+input {
+&#x20;   width: 100%;
+&#x20;   padding: 13px;
+&#x20;   border: 1px solid #e1c4a3;
+&#x20;   border-radius: 9px;
+&#x20;   outline: none;
+&#x20;   font-family: inherit;
+&#x20;   font-size: 14px;
+&#x20;   background: white;
+}
+
+input\:focus {
+&#x20;   border-color: #a53b1d;
+&#x20;   box-shadow: 0 0 5px rgba(165,59,29,.2);
+}
+
+.password-box {
+&#x20;   position: relative;
+}
+
+.password-box input {
+&#x20;   padding-right: 65px;
+}
+
+.toggle {
+&#x20;   position: absolute;
+&#x20;   right: 12px;
+&#x20;   top: 13px;
+&#x20;   border: none;
+&#x20;   background: transparent;
+&#x20;   color: #8b2b17;
+&#x20;   cursor: pointer;
+&#x20;   font-size: 12px;
+}
+
+button.submit-btn {
+&#x20;   width: 100%;
+&#x20;   padding: 14px;
+&#x20;   border: none;
+&#x20;   border-radius: 30px;
+&#x20;   background: linear-gradient(90deg, #78190e, #b84b20);
+&#x20;   color: white;
+&#x20;   font-size: 16px;
+&#x20;   font-weight: 600;
+&#x20;   cursor: pointer;
+&#x20;   margin-top: 8px;
+}
+
+button.submit-btn\:hover {
+&#x20;   background: #4b0906;
+}
+
+.message {
+&#x20;   color: #a32616;
+&#x20;   font-size: 13px;
+&#x20;   margin: 12px 0;
+}
+
+.login-link {
+&#x20;   margin-top: 23px;
+&#x20;   font-size: 13px;
+&#x20;   color: #745d50;
+}
+
+.login-link a {
+&#x20;   color: #8b2414;
+&#x20;   font-weight: 700;
+&#x20;   text-decoration: none;
+}
+
+.home-link {
+&#x20;   display: inline-block;
+&#x20;   margin-top: 20px;
+&#x20;   color: #8b2414;
+&#x20;   text-decoration: none;
+&#x20;   font-size: 13px;
+}
+
+@media(max-width: 480px) {
+&#x20;   .register-container {
+&#x20;       padding: 28px 22px;
+&#x20;   }
+}
+\</style>
+
+\</head>
+
+\<body>
+
+\<div class="register-container">
+
+```
+<div class="logo">🛕</div>
+
+<h1>Create Account</h1>
+
+<p class="subtitle">
+    Join DevaSetu and experience smarter temple services.
+</p>
+
+<form action="/register" method="POST">
+
+    <div class="input-group">
+        <label>Full Name</label>
+        <input type="text" name="name"
+               placeholder="Enter your full name" required>
+    </div>
+
+    <div class="input-group">
+        <label>Email Address</label>
+        <input type="email" name="email"
+               placeholder="Enter your email" required>
+    </div>
+
+    <div class="input-group">
+        <label>Password</label>
+
+        <div class="password-box">
+            <input type="password" name="password"
+                   id="password"
+                   placeholder="Create a password"
+                   minlength="8" required>
+
+            <button type="button" class="toggle"
+                    onclick="togglePassword()">Show</button>
+        </div>
+    </div>
+
+    <button type="submit" class="submit-btn">
+        Create My Account
+    </button>
+
+</form>
+
+<p class="message">{{ message }}</p>
+
+<div class="login-link">
+    Already have an account?
+    <a href="/login">Login here</a>
+</div>
+
+<a href="/" class="home-link">← Back to Home</a>
+```
+
+\</div>
+
+\<script> function togglePassword() {     const password = document.getElementById("password");     const button = document.querySelector(".toggle");      if (password.type === "password") {         password.type = "text";         button.textContent = "Hide";     } else {         password.type = "password";         button.textContent = "Show";     } } \</script>
+{% include 'chatbot_button.html' %}
+\</body> \</html>

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Devotee Login | DevaSetu</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #3d0808, #801c12, #d99b35);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 430px;
+            background: #fffaf0;
+            padding: 38px;
+            border-radius: 22px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            border: 2px solid #e7bd69;
+        }
+
+        .temple-icon {
+            font-size: 55px;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            color: #78190e;
+            font-size: 29px;
+        }
+
+        .subtitle {
+            color: #80675a;
+            font-size: 13px;
+            margin: 8px 0 25px;
+        }
+
+        .input-group {
+            text-align: left;
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            color: #54251b;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 7px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #dfc49e;
+            border-radius: 9px;
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+            background: white;
+        }
+
+        input:focus {
+            border-color: #a53b1d;
+            box-shadow: 0 0 5px rgba(165,59,29,0.2);
+        }
+
+        .password-box {
+            position: relative;
+        }
+
+        .password-box input {
+            padding-right: 65px;
+        }
+
+        .toggle {
+            position: absolute;
+            right: 12px;
+            top: 13px;
+            border: none;
+            background: transparent;
+            color: #8b2b17;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .remember {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 12px 0 20px;
+            color: #745d50;
+            font-size: 12px;
+        }
+
+        .remember input {
+            width: auto;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 30px;
+            background: linear-gradient(90deg, #78190e, #b84b20);
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .login-btn:hover {
+            background: #4b0906;
+        }
+
+        .message {
+            color: #a32616;
+            font-size: 13px;
+            margin-top: 12px;
+        }
+
+        .forgot {
+            text-align: right;
+            margin-top: 8px;
+            font-size: 12px;
+        }
+
+        .forgot a,
+        .links a {
+            color: #8b2414;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .links {
+            margin-top: 23px;
+            font-size: 13px;
+            color: #745d50;
+        }
+
+        .quote {
+            margin-top: 25px;
+            padding-top: 18px;
+            border-top: 1px solid #ead7b8;
+            color: #956323;
+            font-size: 12px;
+            font-style: italic;
+        }
+
+        .home-link {
+            display: inline-block;
+            margin-top: 18px;
+            color: #8b2414;
+            font-size: 13px;
+            text-decoration: none;
+        }
+
+        @media(max-width: 480px) {
+            .login-card {
+                padding: 28px 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="login-card">
+
+    <div class="temple-icon">🛕</div>
+
+    <h1>Welcome Back, Devotee 🙏</h1>
+
+    <p class="subtitle">
+        Your devotion connects you to divine blessings.
+    </p>
+
+    <form action="/login" method="POST">
+
+        <div class="input-group">
+            <label>Email Address</label>
+            <input type="email" name="email"
+                   placeholder="Enter your email" required>
+        </div>
+
+        <div class="input-group">
+            <label>Password</label>
+
+            <div class="password-box">
+                <input type="password" name="password"
+                       id="password"
+                       placeholder="Enter your password" required>
+
+                <button type="button" class="toggle"
+                        onclick="togglePassword()">Show</button>
+            </div>
+        </div>
+
+        <div class="remember">
+            <input type="checkbox" name="remember">
+            <label style="margin:0;">Remember Me</label>
+        </div>
+
+        <button type="submit" class="login-btn">
+            Login to DevaSetu
+        </button>
+
+    </form>
+
+    <p class="message">{{ message }}</p>
+
+    <div class="links">
+        New devotee?
+        <a href="/register">Create Account</a>
+    </div>
+
+    <div class="quote" id="quote">
+        "Where there is devotion, there is divine guidance."
+    </div>
+
+    <a href="/" class="home-link">← Back to Home</a>
+
+</div>
+
+<script>
+    function togglePassword() {
+        const password = document.getElementById("password");
+        const button = document.querySelector(".toggle");
+
+        if (password.type === "password") {
+            password.type = "text";
+            button.textContent = "Hide";
+        } else {
+            password.type = "password";
+            button.textContent = "Show";
+        }
+    }
+
+    const quotes = [
+        "Where there is devotion, there is divine guidance.",
+        "Faith brings peace, devotion brings strength.",
+        "Service to people is service to God.",
+        "Every prayer begins with a faithful heart."
+    ];
+
+    let quoteIndex = 0;
+
+    setInterval(function() {
+        quoteIndex = (quoteIndex + 1) % quotes.length;
+        document.getElementById("quote").textContent =
+            '"' + quotes[quoteIndex] + '"';
+    }, 4000);
+</script>
+{% include 'chatbot_button.html' %}
+</body>
+</html>

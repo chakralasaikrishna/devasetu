@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DevaSetu - Pooja Booking</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #fff3e0;
+            text-align: center;
+            padding: 30px 15px;
+        }
+
+        .booking-box {
+            background: white;
+            padding: 30px;
+            max-width: 400px;
+            margin: auto;
+            border-radius: 12px;
+            box-shadow: 0 0 10px #ccc;
+        }
+
+        input, select {
+            width: 90%;
+            padding: 12px;
+            margin: 10px 0;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #e67e22;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .message {
+            color: green;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="booking-box">
+
+    <h1>DevaSetu 🛕</h1>
+    <h2>Pooja Booking</h2>
+
+    <form action="/pooja" method="POST">
+
+        <input type="text"
+               name="devotee_name"
+               placeholder="Devotee Name"
+               required>
+
+        <input type="email"
+               name="email"
+               placeholder="Email Address"
+               required>
+
+        <select name="pooja_name" required>
+            <option value="">Select Pooja</option>
+            <option value="Ganesh Pooja">Ganesh Pooja</option>
+            <option value="Satyanarayana Pooja">Satyanarayana Pooja</option>
+            <option value="Lakshmi Pooja">Lakshmi Pooja</option>
+            <option value="Abhishekam">Abhishekam</option>
+            <option value="Archana">Archana</option>
+        </select>
+
+        <input type="date"
+               name="booking_date"
+               required>
+
+        <button type="submit">Book Pooja</button>
+
+    </form>
+
+    <p class="message">{{ message }}</p>
+
+    <br>
+
+    <a href="/dashboard">Back to Dashboard</a>
+
+</div>
+{% include 'chatbot_button.html' %}
+
+</body>
+</html>
